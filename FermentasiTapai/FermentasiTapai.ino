@@ -175,39 +175,39 @@ void calculateFuzzy(float temp, float error) {
   heaterSum = 0;
 
   // Dingin: aturan 1-5.
-  addRule(0, 0, 0, 100);
-  addRule(0, 1, 0, 100);
-  addRule(0, 2, 0, 75);
-  addRule(0, 3, 0, 50);
-  addRule(0, 4, 0, 25);
+  addRule(0, 0, 20, 100);
+  addRule(0, 1, 20, 100);
+  addRule(0, 2, 20, 80);
+  addRule(0, 3, 20, 60);
+  addRule(0, 4, 20, 40);
 
   // Agak dingin: aturan 6-10.
-  addRule(1, 0, 0, 100);
-  addRule(1, 1, 0, 75);
-  addRule(1, 2, 0, 50);
-  addRule(1, 3, 25, 25);
-  addRule(1, 4, 25, 0);
+  addRule(1, 0, 20, 100);
+  addRule(1, 1, 20, 80);
+  addRule(1, 2, 20, 60);
+  addRule(1, 3, 40, 40);
+  addRule(1, 4, 40, 20);
 
   // Normal: aturan 11-15.
-  addRule(2, 0, 25, 75);
-  addRule(2, 1, 25, 50);
-  addRule(2, 2, 25, 25);
-  addRule(2, 3, 50, 0);
-  addRule(2, 4, 75, 0);
+  addRule(2, 0, 40, 80);
+  addRule(2, 1, 40, 60);
+  addRule(2, 2, 40, 40);
+  addRule(2, 3, 60, 20);
+  addRule(2, 4, 80, 20);
 
   // Agak panas: aturan 16-20.
-  addRule(3, 0, 50, 50);
-  addRule(3, 1, 50, 25);
-  addRule(3, 2, 50, 0);
-  addRule(3, 3, 75, 0);
-  addRule(3, 4, 100, 0);
+  addRule(3, 0, 60, 60);
+  addRule(3, 1, 60, 40);
+  addRule(3, 2, 60, 20);
+  addRule(3, 3, 80, 20);
+  addRule(3, 4, 100, 20);
 
   // Panas: aturan 21-25.
-  addRule(4, 0, 75, 25);
-  addRule(4, 1, 75, 0);
-  addRule(4, 2, 75, 0);
-  addRule(4, 3, 100, 0);
-  addRule(4, 4, 100, 0);
+  addRule(4, 0, 80, 40);
+  addRule(4, 1, 80, 20);
+  addRule(4, 2, 80, 20);
+  addRule(4, 3, 100, 20);
+  addRule(4, 4, 100, 20);
 
   if (sumW > 0) {
     fuzzyFan = fanSum / sumW;
