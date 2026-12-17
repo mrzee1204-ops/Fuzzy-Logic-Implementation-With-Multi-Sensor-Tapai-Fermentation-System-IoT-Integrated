@@ -174,41 +174,27 @@ void calculateFuzzy(float temp, float error) {
   fanSum = 0;
   heaterSum = 0;
 
-  // Dingin: aturan 1-5.
-  addRule(0, 0, 20, 100);
-  addRule(0, 1, 20, 100);
-  addRule(0, 2, 20, 80);
-  addRule(0, 3, 20, 60);
-  addRule(0, 4, 20, 40);
+  // 13 Aturan Fuzzy sesuai Tabel 3.1
+  // addRule(suhu, error, fanValue, heaterValue);
+  addRule(0, 4, 20, 100);   // 1. Dingin, Positif -> Peltier: Sangat Kuat, Fan: Sangat Lambat
+  addRule(0, 3, 20, 80);    // 2. Dingin, Positif Kecil -> Peltier: Kuat, Fan: Sangat Lambat
+  addRule(1, 4, 20, 80);    // 3. Agak Dingin, Positif -> Peltier: Kuat, Fan: Sangat Lambat
+  addRule(1, 3, 20, 60);    // 4. Agak Dingin, Positif Kecil -> Peltier: Sedang, Fan: Sangat Lambat
+  addRule(1, 2, 40, 40);    // 5. Agak Dingin, Normal -> Peltier: Lemah, Fan: Lambat
+  addRule(2, 3, 40, 60);    // 6. Normal, Positif Kecil -> Peltier: Sedang, Fan: Lambat
+  addRule(2, 2, 40, 20);    // 7. Normal, Normal -> Peltier: Sangat Lemah, Fan: Lambat
+  addRule(2, 1, 60, 20);    // 8. Normal, Negatif Kecil -> Peltier: Sangat Lemah, Fan: Sedang
+  addRule(3, 2, 60, 20);    // 9. Agak Panas, Normal -> Peltier: Sangat Lemah, Fan: Sedang
+  addRule(3, 1, 80, 20);    // 10. Agak Panas, Negatif Kecil -> Peltier: Sangat Lemah, Fan: Cepat
+  addRule(3, 0, 100, 20);   // 11. Agak Panas, Negatif -> Peltier: Sangat Lemah, Fan: Sangat Cepat
+  addRule(4, 1, 80, 20);    // 12. Panas, Negatif Kecil -> Peltier: Sangat Lemah, Fan: Cepat
+  addRule(4, 0, 100, 20);   // 13. Panas, Negatif -> Peltier: Sangat Lemah, Fan: Sangat Cepat
 
-  // Agak dingin: aturan 6-10.
-  addRule(1, 0, 20, 100);
-  addRule(1, 1, 20, 80);
-  addRule(1, 2, 20, 60);
-  addRule(1, 3, 40, 40);
-  addRule(1, 4, 40, 20);
-
-  // Normal: aturan 11-15.
-  addRule(2, 0, 40, 80);
-  addRule(2, 1, 40, 60);
-  addRule(2, 2, 40, 40);
-  addRule(2, 3, 60, 20);
-  addRule(2, 4, 80, 20);
-
-  // Agak panas: aturan 16-20.
-  addRule(3, 0, 60, 60);
-  addRule(3, 1, 60, 40);
-  addRule(3, 2, 60, 20);
-  addRule(3, 3, 80, 20);
-  addRule(3, 4, 100, 20);
-
-  // Panas: aturan 21-25.
-  addRule(4, 0, 80, 40);
-  addRule(4, 1, 80, 20);
-  addRule(4, 2, 80, 20);
-  addRule(4, 3, 100, 20);
-  addRule(4, 4, 100, 20);
-
+  if (sumW > 0) {
+    fuzzyFan = fanSum / sumW;
+    fuzzyHeater = heaterSum / sumW;
+  }
+}
   if (sumW > 0) {
     fuzzyFan = fanSum / sumW;
     fuzzyHeater = heaterSum / sumW;
