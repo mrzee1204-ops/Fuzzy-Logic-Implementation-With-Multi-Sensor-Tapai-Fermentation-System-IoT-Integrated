@@ -1,10 +1,7 @@
 import numpy as np
 import pandas as pd
 
-# 1. Baca CSV dengan pemisah titik koma (;) dan desimal koma (,)
 df = pd.read_csv("log_suhu.csv", sep=";", decimal=",")
-
-# Bersihkan spasi berlebih pada nama kolom jika ada
 df.columns = df.columns.str.strip()
 
 # 2. Konversi kolom 'waktu' dari format "menit detik" (misal "1 02") ke angka menit desimal
